@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXUS RPC Arsenal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Share+Tech+Mono&family=Exo+2:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/nexus.css?v=2.4">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/theme/dracula.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+</head>
+<body>
+<aside class="side-nav" id="sideNav">
+    <div class="nav-top">
+        <button class="nav-toggle" id="navToggle">☰</button>
+        <div class="nav-items">
+            <a class="nav-item" href="/"><span class="icon">▦</span><span class="label">Dashboard</span></a>
+            <a class="nav-item" href="/topology"><span class="icon">◎</span><span class="label">Topology</span></a>
+            <a class="nav-item active" href="/builder"><span class="icon">⌘</span><span class="label">Builder</span></a>
+        </div>
+    </div>
+    <div class="nav-footer"><span class="op-dot"></span><span>v2.0.0</span></div>
+</aside>
+
+<main class="builder-layout">
+    <section class="glass builder-col">
+        <div class="builder-title">RPC ARSENAL</div>
+        <div class="tpl-list" id="templateList"></div>
+    </section>
+
+    <section class="glass builder-col" style="position:relative;">
+        <div class="builder-title">XML TRANSMISSION</div>
+        <div id="editor"></div>
+        <div class="editor-meta">
+            <span id="charCount">0 chars</span>
+            <span id="xmlValid" class="valid-bad">✖ INVALID XML</span>
+        </div>
+        <button class="copy-btn" id="beautifyBtn">Beautify XML</button>
+    </section>
+
+    <section class="glass builder-col">
+        <div class="builder-title">SIGNAL INTERCEPT</div>
+        <div id="responseState" class="response-empty">
+            <div>
+                <div class="radar-ping"></div>
+                <div>READY TO INTERCEPT</div>
+            </div>
+        </div>
+        <div id="responseMeta" class="editor-meta" style="display:none;"></div>
+        <pre class="xml-box" id="responseXml" style="display:none;"><code id="responseCode" class="language-xml"></code></pre>
+        <div style="display:flex;gap:.4rem;margin-top:.5rem;">
+            <button class="copy-btn" id="copyRespBtn">Copy</button>
+            <button class="copy-btn" id="downloadRespBtn">Download</button>
+        </div>
+    </section>
+</main>
+
+<div class="transmit-wrap"><button class="transmit-btn" id="transmitBtn">▶ TRANSMIT</button></div>
+
+<div class="modal" id="templateModal">
+    <div class="glass modal-body">
+        <div class="panel-title">TEMPLATE PARAMETERS</div>
+        <div class="field"><label>Field A</label><div class="wrap"><input id="modalA" placeholder="e.g., hostname"></div></div>
+        <div class="field" style="margin-top:.6rem;"><label>Field B</label><div class="wrap"><input id="modalB" placeholder="e.g., 10.0.0.1/24"></div></div>
+        <div style="display:flex;gap:.4rem;margin-top:.8rem;">
+            <button class="copy-btn" id="applyTemplateBtn">Apply</button>
+            <button class="copy-btn" id="closeTemplateBtn">Close</button>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/xml/xml.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/edit/closetag.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/edit/matchbrackets.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/js-beautify/1.15.1/beautify.min.js"></script>
+<script type="module" src="/js/builder.js?v=2.4"></script>
+</body>
+</html>

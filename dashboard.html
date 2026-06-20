@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXUS • Deep Space Ops</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Share+Tech+Mono&family=Exo+2:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/nexus.css?v=2.4">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+</head>
+<body>
+<aside class="side-nav" id="sideNav">
+    <div class="nav-top">
+        <button class="nav-toggle" id="navToggle">☰</button>
+        <div class="nav-items">
+            <a class="nav-item active" href="/"><span class="icon">▦</span><span class="label">Dashboard</span></a>
+            <a class="nav-item" href="/topology"><span class="icon">◎</span><span class="label">Topology</span></a>
+            <a class="nav-item" href="/builder"><span class="icon">⌘</span><span class="label">Builder</span></a>
+        </div>
+    </div>
+    <div class="nav-footer"><span class="op-dot"></span><span>v2.0.0</span></div>
+</aside>
+
+<main class="page">
+    <div class="ops-grid">
+        <header class="glass header-bar">
+            <div class="header-brand">
+                <span class="brand-title">NEXUS</span>
+                <span class="v-divider"></span>
+                <span class="brand-sub">NETCONF OPERATIONS PLATFORM v2.0</span>
+            </div>
+            <div class="utc-clock" id="utcClock"></div>
+            <div class="status-pills">
+                <span class="status-pill">SIMULATION ACTIVE</span>
+                <span class="status-pill">RFC 6241</span>
+                <span class="status-pill">SSH/830</span>
+            </div>
+            <div class="scan-edge"></div>
+        </header>
+
+        <section class="glass command-panel section-observe">
+            <div class="input-row">
+                <div class="field"><label>TARGET IP</label><div class="wrap"><span>🌐</span><input id="host" value="192.168.1.1"></div></div>
+                <div class="field"><label>PORT</label><div class="wrap"><span>⎇</span><input id="port" value="830"></div></div>
+                <div class="field"><label>IDENTITY</label><div class="wrap"><span>👤</span><input id="username" value="admin"></div></div>
+                <div class="field"><label>AUTH KEY</label><div class="wrap"><span>🔒</span><input id="password" type="password" value="admin"></div></div>
+            </div>
+            <button class="launch-btn" id="connectBtn">ESTABLISH CONNECTION</button>
+            <div class="rest-hint mono">REST: GET /api/netconf/get</div>
+        </section>
+
+        <section class="kpi-strip section-observe">
+            <article class="glass kpi-card"><div class="kpi-value skeleton" id="kpiInterfaces">0</div><div class="kpi-label">Interfaces</div></article>
+            <article class="glass kpi-card"><div class="kpi-value skeleton" id="kpiCaps">0</div><div class="kpi-label">Capabilities</div></article>
+            <article class="glass kpi-card"><div class="kpi-value skeleton" id="kpiLatency">0 ms</div><div class="kpi-label">Latency</div></article>
+        </section>
+
+        <section class="alert-banner" id="alertBanner">
+            <div class="alert-icon">⚠</div>
+            <div id="alertMessage">ANOMALY DETECTED</div>
+            <button class="alert-btn">INVESTIGATE</button>
+        </section>
+
+        <section class="intelligence-grid section-observe">
+            <article class="glass panel">
+                <div class="panel-title">DEVICE IDENTITY</div>
+                <div class="data-rows" id="deviceRows"></div>
+            </article>
+            <article class="glass panel">
+                <div class="panel-title">SESSION NEXUS</div>
+                <div class="radar"><div class="radar-sweep"></div></div>
+                <div class="data-rows" id="sessionRows"></div>
+            </article>
+            <article class="glass panel interfaces-panel">
+                <div class="panel-title">NETWORK INTERFACE TOPOLOGY</div>
+                <div class="interface-grid" id="interfaceGrid"></div>
+            </article>
+        </section>
+
+        <section class="lower-split section-observe">
+            <article class="glass panel" style="min-height:250px;">
+                <div class="panel-title">PROTOCOL STACK</div>
+                <div class="tech-tree" id="capTree"></div>
+            </article>
+            <article class="glass panel xml-panel scanlines" style="min-height:250px;">
+                <div class="xml-head">
+                    <div class="panel-title" style="margin-bottom:0;">RAW XML</div>
+                    <div style="display:flex;gap:.4rem;align-items:center;">
+                        <span class="signal">SIGNAL RECEIVED</span>
+                        <button class="copy-btn" id="copyXmlBtn" title="Copy XML">⧉ Copy</button>
+                    </div>
+                </div>
+                <pre class="xml-box"><code id="xmlOutput" class="language-xml"></code></pre>
+            </article>
+        </section>
+
+        <section class="glass panel section-observe" style="min-height:220px;">
+            <div class="log-title">MISSION LOG<span class="cursor-blink">_</span></div>
+            <div class="mission-log" id="missionLog"></div>
+        </section>
+    </div>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.7.0/vanilla-tilt.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/sockjs-client/1.6.1/sockjs.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/stomp.js/2.3.3/stomp.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+<script type="module" src="/js/dashboard.js?v=2.4"></script>
+</body>
+</html>

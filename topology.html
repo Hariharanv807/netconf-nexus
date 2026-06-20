@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXUS Topology v2.0</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Share+Tech+Mono&family=Exo+2:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/nexus.css?v=2.4">
+</head>
+<body>
+<aside class="side-nav" id="sideNav">
+    <div class="nav-top">
+        <button class="nav-toggle" id="navToggle">☰</button>
+        <div class="nav-items">
+            <a class="nav-item" href="/"><span class="icon">▦</span><span class="label">Dashboard</span></a>
+            <a class="nav-item active" href="/topology"><span class="icon">◎</span><span class="label">Topology</span></a>
+            <a class="nav-item" href="/builder"><span class="icon">⌘</span><span class="label">Builder</span></a>
+        </div>
+    </div>
+    <div class="nav-footer"><span class="op-dot"></span><span>v2.0.0</span></div>
+</aside>
+
+<main class="topology-page">
+    <div id="topology-canvas"></div>
+    <div class="topology-hud hud-left"><div class="hud-box">NEXUS • NETWORK TOPOLOGY v2.0</div></div>
+    <div class="topology-hud hud-right">
+        <div class="hud-box">● UP</div>
+        <div class="hud-box">● DOWN</div>
+        <div class="hud-box">• PACKET</div>
+        <a class="hud-box" href="/">Back to Dashboard</a>
+    </div>
+    <div class="topology-hud hud-bottom"><div class="hud-box">SCROLL TO ZOOM • DRAG TO ROTATE • CLICK NODE FOR DETAILS • ESC TO RESET</div></div>
+    <aside class="glass node-panel" id="nodePanel"></aside>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/tween.js/18.6.4/tween.umd.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/EffectComposer.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/RenderPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/renderers/CSS2DRenderer.js"></script>
+<script type="module" src="/js/topology.js?v=2.4"></script>
+</body>
+</html>
